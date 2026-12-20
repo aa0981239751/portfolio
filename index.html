@@ -1,0 +1,426 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>張智凱｜虛擬製作與運動轉播</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px Arial,"PingFang TC",sans-serif}nav{background:#19191c;padding:8px;text-align:center}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{border:none;background:none;padding:0;text-align:left}nav button{font-size:13px;padding:7px 13px;border-radius:20px;color:white}nav .on{background:white;color:black}main{width:min(91%,1320px);margin:auto;padding-bottom:60px}header,aside,summary{display:flex;align-items:center;justify-content:space-between}header{height:78px;font-weight:bold}small,em{font: bold 12px monospace;letter-spacing:1px}img{display:block;width:100%;object-fit:cover}h1{font-size:clamp(46px,6vw,96px);line-height:1.1;margin:18px 0;letter-spacing:-.055em}p{line-height:1.8;margin:10px 0}section,article{display:grid;gap:20px}section{grid-template-columns:1fr 1.4fr}section>div{align-self:center}section img{aspect-ratio:16/9}aside{margin:36px 0 18px;font-weight:bold;font-size:22px}article{grid-template-columns:repeat(3,1fr)}article img{aspect-ratio:16/10}summary{padding:14px 0;font-weight:bold;font-size:18px}button:hover,a:hover{opacity:.78}dialog{width:min(680px,95%);border:0;padding:24px;border-radius:15px}dialog::backdrop{background:#111b}dialog img{margin-top:14px;max-height:55vh;object-fit:contain}dialog button{float:right;font-size:26px}dialog a{text-decoration:underline}
+.D{--bg:#edf2fc;--ink:#122457}.D section{background:#214cd9;color:white;border-radius:26px;overflow:hidden;gap:0}.D section div{padding:3vw}.D article button{background:white;border-radius:20px;overflow:hidden}.D summary{padding:18px}.D section img{height:100%}
+.E{--bg:#fffaf0;--ink:#412e21}.E section{display:flex;justify-content:center;gap:6vw;padding:3vw 0;background:radial-gradient(#bc9e7244 1px,transparent 1px) 0 0/14px 14px}.E section img{width:26%;aspect-ratio:1;transform:rotate(5deg);border:10px solid white;box-shadow:0 6px 16px #4322}.E h1{font-family:serif;color:#b3401e}.E article button{padding:10px;background:white;box-shadow:0 3px 12px #4322}.E article button:nth-child(odd){transform:rotate(-1.5deg)}.E summary{padding:14px 6px 6px}
+.F{--bg:#f4f4f1;--ink:#161616}.F header,.F aside{border-bottom:2px solid;padding-bottom:12px}.F section{display:block;padding-top:25px}.F section img{display:none}.F h1{font-size:8vw;margin:8px 0}.F em{color:#d43b11}.F article{display:block}.F article button{display:grid;width:100%;grid-template-columns:24% 1fr;gap:4vw;padding:14px 0;border-bottom:1px solid}.F article img{aspect-ratio:2.4}.F summary{font-size:clamp(18px,2.5vw,42px)}.F aside{margin-bottom:0}
+@media(max-width:760px){article{grid-template-columns:1fr 1fr}section{grid-template-columns:1fr}.D section div{padding:24px}.E section{flex-direction:column-reverse;align-items:center;padding:25px 0}.E section img{width:45%}.E h1{font-size:39px}.F h1{font-size:12vw}.F article button{grid-template-columns:33% 1fr}.F article img{aspect-ratio:1.2}summary{font-size:16px}header{height:62px}aside{margin-top:24px}nav button{padding:7px 9px}}
+@media(max-width:540px){article{grid-template-columns:1fr}.F summary{font-size:16px}p{font-size:14px}}
+</style><style>nav{display:flex;justify-content:center;flex-wrap:wrap;gap:2px}
+.B,.J{--ink:#fff;--bg:#101114}
+.B main{width:96%;max-width:1600px}
+.B header{border-bottom:1px solid #444;height:62px}
+.B header b:before{content:'● REC';color:#ff4646;margin-right:20px;font: bold 14px monospace}
+.B section{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.B section div{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.B section img,.B p,.B aside,.J p,.G p{display:none}
+.B h1{font: bold 20px monospace;margin:0;letter-spacing:0}
+.B em,.B time{color:#c4ff38;font:bold 15px monospace}
+.B article{grid-template-columns:repeat(2,1fr);gap:7px}
+.B article button,.J article button{position:relative;overflow:hidden}
+.B article button{border:1px solid #53575c}
+.B article button:is(:hover,:focus-visible,:first-child){border-color:#c4ff38;opacity:1}
+.B article img{aspect-ratio:2.06}
+.B summary,.J summary{position:absolute;bottom:0;width:100%;padding:30px 18px 16px;background:linear-gradient(transparent,#000d)}
+.B summary em{background:#c4ff38;color:black;padding:4px 8px}
+.B article button:before{content:'PVW';position:absolute;top:12px;left:12px;background:#000c;padding:4px 8px;font:12px monospace}
+.B article button:first-child:before{content:'PGM';background:#dc2032}
+.J{--bg:#090909}
+.J main{width:100%;max-width:none;position:relative}
+.J header{position:absolute;z-index:2;width:90%;left:5%}
+.J section{display:flex;align-items:end;position:relative;overflow:hidden;height:clamp(470px,66vh,850px);padding:5vw}
+.J section img,.J section:after{position:absolute;inset:0;height:100%;width:100%;content:''}
+.J section:after{background:linear-gradient(#0009,transparent 35%,#090909f5),linear-gradient(90deg,#0008,transparent)}
+.J section div{align-self:end;z-index:1}
+.J h1{font-size:clamp(44px,7vw,120px);letter-spacing:.02em;font-family:serif}
+.J section button{border:1px solid #fffa;padding:12px 20px;border-radius:40px}
+.J aside,.J article{width:90%;margin-inline:auto}
+.J article{gap:10px}
+.J article img{aspect-ratio:1.8;transition:.6s}
+.J article button:hover img{transform:scale(1.07)}
+.J section img{animation:zoom 9s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.09)}}
+.G{--bg:#fff;--ink:#1d1d1f}
+.G header{height:58px;font-size:14px;border-bottom:1px solid #eee}
+.G header a,.G section button{background:#06c;color:white;border-radius:50px;padding:9px 18px}
+.G section{display:block;text-align:center;padding:54px 0 0}
+.G section em{color:#666;letter-spacing:3px}
+.G h1{font-size:clamp(42px,6vw,90px);margin:18px auto}
+.G section b{display:block;color:#666;font-size:clamp(16px,1.7vw,26px);margin-bottom:24px}
+.G section img{width:min(94%,980px);margin:40px auto;border:9px solid #181818;border-radius:26px;box-shadow:0 22px 35px #0002}
+.G article{grid-template-columns:1fr 1fr;gap:30px}
+.G article button{background:#f5f5f7;border-radius:24px;overflow:hidden}
+.G summary{padding:24px}
+.G aside{font-size:30px;margin-top:80px}
+.G article img{aspect-ratio:16/9}
+@supports(animation-timeline:view()){.G article button,.G section img{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@keyframes rise{from{opacity:.3;transform:translateY(30px) scale(.91)}}
+@media(max-width:760px){
+nav button{width:31%;padding:6px 0;text-align:center}
+.B section div{gap:8px;display:grid}.B section b{font-size:12px}.B time{font-size:12px}.B h1{display:none}
+.B article,.G article,.J article{grid-template-columns:1fr}
+.B article img{aspect-ratio:1.8}.B header{font-size:13px}
+.J section{height:58svh;min-height:385px;padding-bottom:32px}
+.J section img{object-position:53% center}
+.G section img{width:100%;border-width:5px;border-radius:14px}
+.G aside{margin-top:44px;font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.J nav{background:#202020}
+.J nav button{width:auto;font-size:13px;padding:7px clamp(6px,1.6vw,22px)}
+.J dialog{background:#181818;color:#fafafa;border:1px solid #444;border-radius:4px}
+.J1 section,.J3 section{border-bottom:1px solid #ffffff35}
+.J1 section{height:65svh}
+.J1 h1{font-weight:500;letter-spacing:.12em;margin:14px 0 24px;font-size:clamp(38px,5.6vw,86px)}
+.J1 section div button,.J2 section button,.J3 section div button{padding:0 0 7px;border:0;border-bottom:1px solid;border-radius:0;font-size:14px}
+.J footer{display:flex;align-items:center;position:absolute;right:5%;bottom:5vw;gap:18px;z-index:1}
+.J1 footer button{border:1px solid #fff8;width:42px;height:42px;padding:0;text-align:center;font-size:20px}
+.J footer button:hover{background:#fff;color:#111;opacity:1}
+.J1 article{gap:20px}
+.J1 summary,.J3 summary{position:static;background:none;padding:15px 0;font-weight:400}
+.J1 aside,.J2 aside,.J3 aside{font-weight:500;font-size:19px}
+.J2{--bg:#191918;--ink:#f2f0ea}
+.J2 header{position:static;margin:auto}
+.J2 section{margin:auto;width:90%;padding:0;height:auto;display:grid;grid-template-columns:1fr 1.85fr;gap:4vw;border-block:1px solid #ffffff3d;padding-block:30px}
+.J2 section:after{display:none}
+.J2 section img{position:static;grid-column:2;grid-row:1;aspect-ratio:1.65;height:auto;animation:none}
+.J2 section div{align-self:center;grid-row:1}
+.J2 h1{font-size:clamp(34px,5vw,74px);font-family:inherit;letter-spacing:-.04em}
+.J2 p{display:block;font-size:15px;color:#bbb;max-width:23em;margin:20px 0 32px}
+.J2 em{color:#d2bfa5}
+.J2 article{gap:22px;grid-template-columns:repeat(2,1fr)}
+.J3 section{height:70svh}
+.J3 section>img{animation:none}
+.J3 h1{font-size:clamp(42px,5vw,80px);font-family:inherit}
+.J3 footer{gap:12px}
+.J3 footer button{border:none;padding:0 0 8px;border-radius:0;border-bottom:2px solid transparent;color:#ccc;font-size:13px}
+.J3 footer button[aria-pressed=true]{border-color:white;color:white}
+.J3 footer button:hover{background:none;color:white}
+.J3 footer img{position:static;width:10vw;height:auto;aspect-ratio:1.8;animation:none;margin-bottom:8px;opacity:.7}
+.J3 footer button[aria-pressed=true] img{opacity:1}
+.J3 article{grid-template-columns:repeat(2,1fr);gap:12px 36px}
+.J3 article button{display:grid;grid-template-columns:30% 1fr;gap:16px;align-items:center;border-top:1px solid #444;padding:14px 0}
+.J3 summary{font-size:16px}
+@media(max-width:760px){
+.J header{font-size:14px}
+.J footer{bottom:30px;gap:8px}
+.J1 footer button{width:32px;height:32px}
+.J1 footer small{font-size:10px}
+.J1 h1{font-size:34px}
+.J2 section{display:flex;flex-direction:column;gap:20px;min-height:0;padding:16px 0 24px}
+.J2 section div{width:100%}
+.J2 p{margin:10px 0 16px;font-size:14px}
+.J2 h1{margin:10px 0}
+.J2 article,.J3 article{grid-template-columns:1fr}
+.J3 section{padding-bottom:148px;min-height:470px}
+.J3 footer{width:90%;gap:3%}
+.J3 footer button{width:31.33%}
+.J3 footer img{width:100%}
+.J3 section:after{background:linear-gradient(#0009,transparent 30%,#0009 55%,#090909)}
+.J3 summary{font-size:14px}
+}
+.J3 section:has(footer button:not(:last-child)[aria-pressed=true])>img{object-fit:contain;background:#121212}
+html{scroll-behavior:smooth}
+.J header{font-size:15px}
+header a{margin-left:22px}
+.J section{height:74svh}
+.J3 section>img{object-position:center}
+.J3 section:has(footer button:not(:last-child)[aria-pressed=true])>img{object-fit:contain}
+.J3 footer img{width:100%;height:auto}
+.J3 footer button{width:clamp(96px,10vw,165px)}
+#filters{width:90%;margin:0 auto 24px;display:flex;gap:22px;color:#aaa;font-size:14px}
+#filters button{padding-bottom:6px;border-bottom:1px solid transparent}
+#filters [aria-pressed=true]{color:white;border-color:white}
+#about{width:90%;display:grid;grid-template-columns:1fr 2fr;gap:6vw;align-items:center;border-block:1px solid #444;margin:70px auto 30px;padding:50px 0}
+#about p,.J .project-body p{display:block;color:#ccc}
+#about img{max-width:350px}
+#contact{width:90%;margin:auto;line-height:2}
+.J dialog{max-height:88svh}
+.J dialog[open]{display:flex;flex-direction:column;padding:0;overflow:hidden;--gap:clamp(16px,4vw,44px)}
+.project-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #444;padding:8px 12px 8px var(--gap)}
+.project-bar h2{font-size:clamp(17px,3vw,24px);margin:0}
+.project-bar button{flex:none;width:48px;height:48px;display:grid;place-items:center;background:#303030;border-radius:50%;color:white;font-size:28px}
+.project-bar button:hover{background:#484848;opacity:1}
+.project-body{overflow:auto;overscroll-behavior:contain;padding:12px var(--gap) var(--gap)}
+@media(max-width:760px){.J3 footer button{width:31%}header a{margin-left:10px}.J header{font-size:13px}#about{grid-template-columns:1fr}#about img{width:50%}#filters{gap:14px;font-size:13px}.J section{min-height:490px;height:68svh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.J3 footer button{width:clamp(110px,12vw,185px)}
+.J3 h1{font-size:clamp(36px,5vw,78px)}
+.J dialog{width:min(900px,95%);padding:clamp(16px,4vw,44px)}
+dialog h3{border-top:1px solid #454545;padding-top:24px;margin:32px 0 8px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gallery figure{margin:0;min-width:0}
+.gallery img{aspect-ratio:4/3;object-fit:contain;background:#101010}
+.gallery figure:only-child{grid-column:1/-1}
+.gallery figure:only-child img{aspect-ratio:auto}
+.gallery figcaption{font-size:14px;color:#ccc;padding:8px 0}
+@media(max-width:760px){.J3 footer button{width:40%}.J3 footer{justify-content:flex-end}.gallery{grid-template-columns:1fr}.gallery img{aspect-ratio:auto}}
+.J3 footer button{width:clamp(96px,10vw,165px)}
+@media(max-width:760px){.J3 footer button{width:31%}}
+.watch{margin:20px 0}
+.watch button{float:none;width:auto;font:inherit;font-size:14px;color:#aaa;padding:10px 0;margin-right:16px;border-bottom:2px solid transparent}
+.watch button[aria-pressed=true]{color:white;border-color:white}
+.watch iframe{display:block;width:100%;aspect-ratio:16/9;border:none;background:#101010;margin:12px auto}
+.watch video{display:block;width:min(100%,40.5svh,420px);aspect-ratio:9/16;margin:12px auto;background:black}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.demo figure{margin:0;min-width:0}
+.demo video,.demo img{width:100%;aspect-ratio:3/4;margin:0;object-fit:contain;background:#111}
+.demo figcaption{font-size:14px;color:#ccc;margin-top:8px}
+@media(max-width:600px){.demo{grid-template-columns:1fr}}
+.gallery.errors figure:first-child{grid-column:1/-1}.gallery.errors img{aspect-ratio:auto;margin:0}.gallery.errors{margin-top:18px}
+#filters,.contact-links{flex-wrap:wrap}
+#contact{width:auto}
+.contact-links{display:flex;gap:6px 18px}
+.contact-links a{text-decoration:underline;text-underline-offset:4px}
+.J section.feature{height:clamp(510px,85svh,850px)}
+.J .feature>.feature-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.J.J3 section.feature>img.feature-media{object-fit:cover}
+.J .feature-hit{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;z-index:1}
+.J .feature-hit:focus-visible{outline:2px solid white;outline-offset:-5px}
+.J .feature>div,.J .feature>footer{z-index:2}
+.J .feature>[hidden]{display:none}
+.J .feature h1{font-size:clamp(34px,5vw,72px)}
+.studio-video{display:block;width:100%;aspect-ratio:16/9;background:#161616;object-fit:contain}
+.J .feature footer button:disabled{cursor:default;opacity:.5}
+.feature footer span{display:grid;place-items:center;aspect-ratio:16/9;background:#252525;margin-bottom:8px}
+@media(max-width:980px) and (min-width:761px){.J .feature footer button{width:clamp(84px,12vw,125px)}}
+@media(max-width:760px){.J section.feature{height:72svh;min-height:480px;padding-bottom:145px}.J .feature footer button{width:31%}}
+.project-body img.handout-page{max-height:none;height:auto;object-fit:contain}.project-body .play-game{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:#f2f0ea;color:#171717;border-radius:4px;font-weight:bold;text-decoration:none}
+.watch a>span{display:inline-block;margin-top:12px;text-decoration:underline}.J .project-body [hidden]{display:none}</style><body class="J J3"><main>
+<header><b>張智凱　／　作品集</b><div><a href="#work">作品</a><a href="#about">關於我</a><a href="#contact">聯絡</a></div></header>
+<section class="feature">
+<video class="feature-media" muted playsinline loop preload="metadata" poster="assets/IMG_9022.jpg" aria-hidden="true" src="assets/studio-tour.mp4"></video>
+<img class="feature-media" hidden src="assets/36.jpg" alt="臺體報你知節目全景">
+<button class="feature-hit" type="button" aria-label="開啟目前精選作品"></button><div><em>張智凱　／　虛擬製作・轉播</em><h1>百萬虛擬攝影棚</h1><button data-feature-open>查看作品　↗</button></div>
+<footer></footer></section>
+<aside id="work">作品與經驗<small>2024 — 2026</small></aside><div id="filters"></div><article></article>
+<div id="about"><img loading="lazy" src="assets/12.jpg" alt="張智凱"><div><h2>我是張智凱</h2><p id="bio">就讀國立臺灣體育運動大學運動資訊與傳播學系，參與虛擬攝影棚製作與運動賽事轉播。從 Blender 建模、Unreal Engine 場景製作，到現場攝影機架設和訊號布線，都是我的工作範圍。</p><p>我也把現場經驗整理成課程，帶團隊新成員認識廣播硬體、攝影棚設備與音訊剪輯。</p><div id="contact"><h3>聯絡方式</h3><div class="contact-links"><a href="mailto:kkai6650@gmail.com">kkai6650@gmail.com</a><a href="https://www.instagram.com/zikai_0918/" target="_blank" rel="noopener">IG @zikai_0918</a><a href="tel:+886938911700">0938911700</a></div><p>2027 年 1–2 月可全職實習。若能配合時間，不排除開學後繼續工作，每週三、四、五皆可。</p></div></div>
+</main><dialog aria-labelledby="project-title"></dialog><script src="updates.js"></script><script>
+const q=s=>document.querySelector(s),data=[
+['這場怎說',[32,33,26,27,28],'多媒體 × 校園製播中心聯合節目｜Blender 建模、Unreal 材質貼圖與場景轉換、Aximmetry 校正與合成設定。','q6g2BsL0TwE'],
+['臺體報你知 攏報給你知',[36,37],'虛擬攝影棚製作｜攝影機與定位器架設、混音盤設定、NDI 與 SDI 訊號布線。','y9Ba0lqJsog'],
+['113 全大運・田徑轉播',[82,83],'2024.05.05 — 05.08｜實習攝影、攝影機與器材操作、收線佈線。'],
+['113 全大運・韻律體操',[85,84],'2024.04.18 — 04.23｜遠端轉播，負責導播、攝影與字卡。vMix、OBSBOT。'],
+['廣播硬體教學',[50],'社團課程｜廣播硬體與設備操作。'],
+['Adobe Audition 音訊剪輯',[56],'社團課程｜分享音訊剪輯技術。']]
+
+const src=n=>'assets/'+n+'.jpg'
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+if(window.updates){
+if(updates.bio)q('#bio').textContent=updates.bio.replace(/^我(?=就讀)/,'')
+updates.names.forEach((name,i)=>{if(name)data[i][0]=name})
+}
+data[0][1]=[32]
+data[0][2]='我負責串接虛擬棚的攝影、追蹤與音訊設備，並在現場排查軟硬體訊號問題。'
+data[1][2]='我用 Blender 建立虛擬棚場景，並在棚內新增吊臂。為了讓導播能直接操作虛擬棚功能，我透過 Companion 將 TriCaster 的按鍵設定成類似 Stream Deck 的快捷控制。'
+data.unshift(data.splice(1,1)[0])
+data[0][2]='我用 Blender 建立虛擬棚場景，在綠幕棚架設攝影吊臂，並用 Bitfocus Companion 串接 TriCaster，讓導播能從控制台切換虛擬棚畫面。我也把製作過程拍成一支 Reels。'
+q('dialog').addEventListener('close',()=>{document.querySelectorAll('dialog video').forEach(v=>v.pause());q('dialog iframe')?.remove()})
+data.push(['2026元宇宙虛擬網紅大賽',[], 'AIGC 組銅獎｜國立臺灣體育運動大學・好極了隊','wdcgv0LZIhQ'])
+const competitionIndex=data.length-1
+data.push(['百萬虛擬攝影棚｜硬核開箱',[],'介紹虛擬攝影棚與相關設備，腳本撰寫、出鏡與剪輯皆由我獨立完成。','Et3jwsb_0a4'])
+const studioIndex=data.length-1
+const broadcastIndex=2
+const audioIndex=4
+data[broadcastIndex]=['113 全大運｜賽事轉播',[82,83,85,84],'我參與田徑與韻律體操轉播，在現場架設和遠端製播中，累積攝影機與器材操作、佈線與收線的經驗，也學會操作 vMix、OBSBOT，並熟悉 SDI 與 NDI 的訊號串接。']
+data[audioIndex]=['廣播硬體教學與 Adobe Audition 音訊剪輯',[],'從廣播線材、麥克風與混音器的基礎操作，到使用 Adobe Audition 剪輯音訊，讓學員認識從收音到後製的流程。']
+data.push(['團隊課程｜認識地下室硬體',[],'帶團隊成員認識地下室攝影棚的器材與訊號線材，並搭配講義示範 PTZ 攝影機的連接與校正。'])
+const teamIndex=data.length-1
+data.push(['一坨3A大作｜遊戲製作',[],'安裝版需要下載，透過部分平台發行也有上架費用，因此我另外製作了可在瀏覽器直接遊玩的輕量版。前期我在 Unreal Engine 自行搭建基礎場景，後期使用 Codex 協助修改遊戲。'])
+const gameIndex=data.length-1
+const projectOrder=[0,gameIndex,studioIndex,1,broadcastIndex,audioIndex,teamIndex,competitionIndex]
+const projectLabels={
+0:['虛擬棚製作','臺體報你知 攏報給你知'],
+1:['虛擬棚系統整合','這場怎說'],
+[gameIndex]:['遊戲製作','一坨3A大作'],
+[studioIndex]:['腳本・出鏡・剪輯','百萬虛擬攝影棚：硬核開箱'],
+[broadcastIndex]:['賽事轉播','113 全大運'],
+[audioIndex]:['音訊教學','廣播硬體與 Adobe Audition 音訊剪輯'],
+[teamIndex]:['團隊教學','認識地下室硬體'],
+[competitionIndex]:['AIGC 競賽','2026 元宇宙虛擬網紅大賽']
+}
+const projectTitle=i=>'【'+projectLabels[i][0]+'】｜'+projectLabels[i][1]
+const projectCategory={0:1,1:1,[studioIndex]:5,[broadcastIndex]:2,[audioIndex]:3,[teamIndex]:3,[competitionIndex]:4,[gameIndex]:6}
+const cover=i=>i===gameIndex?'assets/game-project.png':i===audioIndex?'assets/IMG_3263.jpg':i===teamIndex?'assets/team-studio.png':i===studioIndex?'assets/IMG_9022.jpg':i===competitionIndex?'assets/award.png':src(data[i][1][0])
+const heroPlayer=q('.feature video')
+const heroImage=q('.feature>img')
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
+const featured=[
+{index:studioIndex,title:'百萬虛擬攝影棚',label:'YouTube 影片',image:'assets/IMG_9022.jpg',action:'查看作品　↗',video:'assets/studio-tour.mp4'},
+{index:0,title:'臺體報你知',label:'虛擬棚製作',image:'assets/news-banner.png',action:'探索製作過程　↗'},
+{index:gameIndex,title:'一坨3A大作',label:'UE遊戲製作',image:'assets/game-project.png',action:'查看作品　↗',video:'assets/game-loop.mp4'}
+]
+let activeFeature=0
+const heroFooter=q('.feature footer')
+heroFooter.innerHTML=featured.map(item=>'<button type="button"><img alt="" src="'+item.image+'">'+item.label+'</button>').join('')
+function updateHeroPlayback(){
+if(featured[activeFeature].video&&!motionPreference.matches&&!q('dialog').open)heroPlayer.play().catch(()=>{})
+else heroPlayer.pause()
+}
+function selectFeature(index){
+activeFeature=index
+const item=featured[index]
+q('.feature h1').textContent=item.title
+q('[data-feature-open]').textContent=item.action
+heroPlayer.hidden=!item.video
+heroImage.hidden=Boolean(item.video)
+if(item.video){
+heroPlayer.poster=item.image
+if(heroPlayer.getAttribute('src')!==item.video)heroPlayer.src=item.video
+}else{
+heroImage.src=item.image
+heroImage.alt=item.title+'虛擬棚場景'
+}
+heroFooter.querySelectorAll('button:not(:disabled)').forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+updateHeroPlayback()
+}
+featured.forEach((item,index)=>{
+heroFooter.children[index].onclick=()=>{if(activeFeature===index)show(item.index);else selectFeature(index)}
+})
+q('[data-feature-open]').onclick=q('.feature-hit').onclick=()=>show(featured[activeFeature].index)
+q('dialog').addEventListener('close',updateHeroPlayback)
+motionPreference.addEventListener('change',updateHeroPlayback)
+selectFeature(0)
+function filter(k){
+q('#filters').innerHTML=['全部','虛擬製作','賽事轉播','教學分享','比賽經歷','影音作品','遊戲製作'].map((t,i)=>'<button aria-pressed="'+(i===k)+'" onclick="filter('+i+')">'+t+'</button>').join('')
+q('article').innerHTML=projectOrder.map((i,position)=>k&&projectCategory[i]!==k?'':'<button onclick="show('+i+')"><img loading="lazy" alt="" src="'+cover(i)+'"><summary><span><em>0'+(position+1)+'</em>　'+esc(projectTitle(i))+'</span>↗</summary></button>').join('')
+}
+filter(0)
+function show(i){
+let [title,imgs,desc,id]=data[i],d=q('dialog')
+if(i===0)desc+=' 我自行開發了一套控制方式，用 Bitfocus Companion 接收 TriCaster 的操作事件，再透過 OSC 觸發 Aximmetry，讓導播直接在控制台切換虛擬棚畫面。'
+if(i===broadcastIndex)desc='參與田徑現場攝影與韻律體操遠端轉播後，我學會操作攝影機與周邊器材，依照機位佈線與收線，並使用 vMix、OBSBOT 進行遠端製播。我也累積了 SDI 與 NDI 影像訊號的串接經驗。'
+if(i===gameIndex)desc='我先在 Unreal Engine 自行搭建基礎場景，後期用 Codex 協助修改遊戲。考量安裝版需要玩家先下載，且部分發行平台會收上架費，我另外做了免安裝的輕量網頁版。下方附上場景修改前後的比較，以及 Unreal Engine 的關卡與 Blueprint 截圖。'
+const groups=[
+['棚內架設與合成','設定 PTZ 攝影機與 Aximmetry，檢查 SDI、NDI 訊號，對照綠幕實景與虛擬棚畫面。',[[8927,'綠幕現場與合成監看'],[8929,'NDI 監看與 PTZ 控制']]],
+['攝影機追蹤與校正','架設 VIVE Mars CamTrack 追蹤設備，配合棋盤格校正板進行鏡頭校正。',[[8922,'攝影機上的追蹤器'],[8924,'棋盤格鏡頭校正']]],
+['音訊設備','架設 Yamaha TF1 數位混音台、音響與周邊設備，連接音訊輸入及輸出。',[[8928,'Yamaha TF1 背板與音訊接線']]],
+['現場除錯','',[[8930,'Unreal 專案載入錯誤'],[8923,'Free-D 追蹤與變焦訊號未輸入'],[8932,'Aximmetry Composer 執行錯誤']],false]
+]
+d.innerHTML='<div class="project-bar"><h2 id="project-title">'+esc(projectTitle(i))+'</h2><button aria-label="關閉" onclick="this.closest(&quot;dialog&quot;).close()">×</button></div><div class="project-body" tabindex="0"><p>'+esc(desc)+'</p>'+(id?'<div class="watch"></div>':'')+imgs.map((n,j)=>'<img loading="lazy" alt="'+esc(title).replaceAll('"','&quot;')+' 圖片 '+(j+1)+'" src="'+src(n)+'">').join('')+'</div>'
+if(i===0){
+const body=d.querySelector('.project-body')
+body.querySelectorAll('img').forEach(img=>img.remove())
+body.insertAdjacentHTML('beforeend',`
+<h3>用 TriCaster 控制虛擬棚</h3><p>我自行開發了 TriCaster 與 Aximmetry 的控制方式，以 Bitfocus Companion 作為中介。當導播操作 TriCaster 上對應的按鍵時，Companion 會依照我設定的觸發條件送出 OSC（Open Sound Control）指令，讓 Aximmetry 切換虛擬棚畫面。導播可以留在原本的控制台完成操作。右側短片可對照按鍵動作與監看畫面的變化。</p>
+<div class="demo"><figure><img loading="lazy" src="assets/IMG_8934.jpg" alt="Companion 的 TriCaster 觸發條件"><figcaption>Companion 觸發設定</figcaption></figure><figure><video controls muted playsinline preload="metadata" aria-label="TriCaster 按鍵切換示範" src="assets/control.mp4"></video><figcaption>TriCaster 按鍵與監看畫面</figcaption></figure></div>
+<h3>從 Blender 場景到節目畫面</h3><img loading="lazy" src="assets/blender.png" alt="Blender 虛擬攝影棚建模畫面"><img src="assets/36.jpg" alt="臺體報你知虛擬攝影棚全景">
+<h3>棚內吊臂架設</h3><img loading="lazy" src="assets/IMG_8936.jpg" alt="綠幕棚內的吊臂、配重與攝影機">`)
+}
+if(i===1)for(const [heading,copy,photos,captions=true] of groups){
+d.querySelector(".project-body").insertAdjacentHTML('beforeend','<h3>'+heading+'</h3>'+(copy?'<p>'+copy+'</p>':'')+'<div class="gallery'+(captions?'':' errors')+'">'+photos.map(([n,label])=>{
+const url='assets/IMG_'+n+(n>=8930?'.jpg':'.PNG')
+return '<figure><a target="_blank" rel="noopener" href="'+url+'"><img loading="lazy" alt="'+label+'" src="'+url+'"></a>'+(captions?'<figcaption>'+label+'</figcaption>':'')+'</figure>'
+}).join('')+'</div>')
+}
+const projectBody=d.querySelector('.project-body')
+function addGallery(photos){
+projectBody.insertAdjacentHTML('beforeend','<div class="gallery">'+photos.map(([file,label])=>'<figure><img loading="lazy" src="assets/'+file+'" alt="'+label+'"><figcaption>'+label+'</figcaption></figure>').join('')+'</div>')
+}
+if(i===broadcastIndex){
+projectBody.querySelectorAll('img').forEach(img=>img.remove())
+projectBody.insertAdjacentHTML('beforeend','<h3>田徑轉播</h3><p>2024.05.05 — 05.08｜實習攝影，操作攝影機與器材，協助佈線與收線。</p>')
+addGallery([['82.jpg','田徑轉播現場'],['83.jpg','田徑賽事紀錄']])
+projectBody.insertAdjacentHTML('beforeend','<h3>韻律體操遠端轉播</h3><p>2024.04.18 — 04.23｜負責導播、攝影與字卡，使用 vMix 與 OBSBOT。</p>')
+addGallery([['85.jpg','臺體遠端轉播室'],['84.jpg','赴高雄撤場並收整器材']])
+}
+if(i===audioIndex){
+addGallery([['IMG_3263.jpg','廣播硬體與收音示範'],['IMG_3089.jpg?v=2','麥克風與音控教材'],['IMG_3087.jpg?v=2','混音器、監聽耳機與接線配置'],['56.jpg','Adobe Audition 音訊剪輯教學']])
+}
+if(i===teamIndex){
+addGallery([['team-studio.png','棚內設備介紹'],['team-control.png','控制室操作示範'],['team-class.png','影像與音訊線材教學']])
+projectBody.insertAdjacentHTML('beforeend','<h3>教學講義｜PTZ 連接與校正</h3>'+[1,2,3,4].map(page=>'<img loading="lazy" class="handout-page" src="assets/ptz/page-'+page+'.jpg" alt="PTZ 連接與校正講義第 '+page+' 頁">').join(''))
+}
+if(i===gameIndex){
+projectBody.insertAdjacentHTML('beforeend','<p><a class="play-game" href="https://aa0981239751.github.io/NTUS-3A-game/" target="_blank" rel="noopener">立即遊玩網頁版 ↗</a></p><h3>遊玩畫面</h3><video class="studio-video" controls playsinline preload="metadata" poster="assets/game-project.png" aria-label="遊戲實錄" data-game-video></video><p data-video-status role="status">正在準備影片…</p><h3>場景修改前後</h3>')
+addGallery([['game-before.png','Before｜基礎場景'],['game-after.png','After｜修改後場景']])
+projectBody.insertAdjacentHTML('beforeend','<h3>Unreal Engine 專案紀錄</h3>')
+addGallery([['game-blueprint.png','Blueprint 邏輯'],['game-project.png','關卡場景']])
+}
+if(i===studioIndex){
+d.querySelector('.project-body').insertAdjacentHTML('beforeend',`
+
+<h3>製作側拍</h3><div class="gallery">
+<figure><img loading="lazy" src="assets/IMG_9021.jpg" alt="棚內手持腳本準備出鏡"><figcaption>腳本與出鏡</figcaption></figure>
+<figure><img loading="lazy" src="assets/IMG_9020.jpg" alt="筆電剪輯時間軸與影片預覽畫面"><figcaption>剪輯工作畫面</figcaption></figure>
+</div>`)
+}
+if(i===competitionIndex){
+d.querySelector('.project-body').insertAdjacentHTML('beforeend',`
+<h3>獲獎紀錄</h3><img loading="lazy" src="assets/award.png" alt="AIGC 組銅獎，國立臺灣體育運動大學好極了隊">
+<h3>競賽主題與生成過程</h3><div class="gallery"><figure><img loading="lazy" src="assets/competition.png" alt="競賽主題：未來生活的智慧夥伴，人形機器人"></figure><figure><img loading="lazy" src="assets/moonland.png" alt="Moonland AI 生成後台與虛擬主播畫面"><figcaption>Moonland AI 生成後台</figcaption></figure></div>`)
+}
+if(id){
+const watch=d.querySelector('.watch')
+const players=[['節目成品','https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1']]
+if(i===competitionIndex){
+players[0][0]='競賽成品'
+players.push(['採訪片段','https://www.youtube-nocookie.com/embed/EyUJ1pJkqgU?playsinline=1'])
+}
+if(i===studioIndex)players[0][0]='完整版 YouTube'
+if(i===0)players.push(['製作花絮 Reels','assets/reel.mp4'])
+function select(n){
+watch.querySelector('video')?.pause()
+watch.querySelector('video,iframe')?.remove()
+const local=players[n][1].endsWith('.mp4')
+const frame=document.createElement(local?'video':'iframe')
+if(local){
+frame.controls=true
+frame.playsInline=true
+frame.preload='metadata'
+frame.setAttribute('aria-label',players[n][0])
+}else{
+frame.title=players[n][0]
+frame.allow='fullscreen; picture-in-picture; encrypted-media; autoplay'
+frame.allowFullscreen=true
+frame.referrerPolicy='strict-origin-when-cross-origin'
+}
+frame.src=players[n][1]
+
+watch.append(frame)
+watch.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===n))
+}
+players.forEach(([label],j)=>{
+const b=document.createElement('button')
+b.textContent=label
+b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true')select(j)}
+watch.append(b)
+})
+select(0)
+if(i===studioIndex){
+const link=document.createElement('a')
+link.href='https://www.youtube.com/watch?v='+id
+link.target='_blank'
+link.rel='noopener'
+link.innerHTML='<span>在 YouTube 觀看完整版 ↗</span>'
+watch.append(link)
+}
+}
+heroPlayer.pause();
+d.showModal()
+d.querySelector('.project-body').scrollTop=0
+if(i===gameIndex)prepareGameplay(d)
+
+}
+function prepareGameplay(dialog){
+const video=dialog.querySelector('[data-game-video]')
+const status=dialog.querySelector('[data-video-status]')
+const asset='assets/gameplay-seek.mp4'
+const abort=new AbortController()
+let localUrl
+dialog.addEventListener('close',()=>{
+abort.abort()
+if(localUrl)URL.revokeObjectURL(localUrl)
+},{once:true})
+video.addEventListener('loadeddata',()=>{status.hidden=true})
+video.addEventListener('error',()=>{status.hidden=false;status.textContent='影片載入失敗，請重新開啟作品。'})
+fetch(asset,{signal:abort.signal}).then(response=>{
+if(!response.ok)throw new Error('Video unavailable')
+return response.arrayBuffer()
+}).then(bytes=>{
+if(abort.signal.aborted)return
+localUrl=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}))
+video.src=localUrl
+}).catch(()=>{if(!abort.signal.aborted)video.src=asset})
+}
+</script></body></html>
