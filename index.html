@@ -355,7 +355,8 @@ addGallery([['team-studio.png','棚內設備介紹'],['team-control.png','控制
 projectBody.insertAdjacentHTML('beforeend','<h3>教學講義｜PTZ 連接與校正</h3>'+[1,2,3,4].map(page=>'<img decoding="async" class="handout-page" src="assets/ptz/page-'+page+'.jpg" alt="PTZ 連接與校正講義第 '+page+' 頁">').join(''))
 }
 if(i===gameIndex){
-projectBody.insertAdjacentHTML('beforeend','<p><a class="play-game" href="https://aa0981239751.github.io/NTUS-3A-game/" target="_blank" rel="noopener">立即遊玩網頁版 ↗</a></p><h3>遊玩畫面</h3><video class="studio-video" controls playsinline preload="metadata" poster="assets/preview/game-project.png.jpg" aria-label="遊戲實錄" data-game-video></video><p data-video-status role="status">正在準備影片…</p><h3>場景修改前後</h3>')
+const gameplayUrl=heroMobile.matches?'assets/gameplay-mobile.mp4':'assets/gameplay-seek.mp4'
+projectBody.insertAdjacentHTML('beforeend','<p><a class="play-game" href="https://aa0981239751.github.io/NTUS-3A-game/" target="_blank" rel="noopener">立即遊玩網頁版 ↗</a></p><h3>遊玩畫面</h3><video class="studio-video" controls playsinline preload="metadata" src="'+gameplayUrl+'" aria-label="遊戲實錄" data-game-video></video><h3>場景修改前後</h3>')
 addGallery([['game-before.png','Before｜基礎場景'],['game-after.png','After｜修改後場景']])
 projectBody.insertAdjacentHTML('beforeend','<h3>Unreal Engine 專案紀錄</h3>')
 addGallery([['game-blueprint.png','Blueprint 邏輯'],['game-project.png','關卡場景']])
@@ -423,28 +424,6 @@ watch.append(link)
 heroPlayer.pause();
 d.showModal()
 d.querySelector('.project-body').scrollTop=0
-if(i===gameIndex)prepareGameplay(d)
 
-}
-function prepareGameplay(dialog){
-const video=dialog.querySelector('[data-game-video]')
-const status=dialog.querySelector('[data-video-status]')
-const asset='assets/gameplay-seek.mp4'
-const abort=new AbortController()
-let localUrl
-dialog.addEventListener('close',()=>{
-abort.abort()
-if(localUrl)URL.revokeObjectURL(localUrl)
-},{once:true})
-video.addEventListener('loadeddata',()=>{status.hidden=true})
-video.addEventListener('error',()=>{status.hidden=false;status.textContent='影片載入失敗，請重新開啟作品。'})
-fetch(asset,{signal:abort.signal}).then(response=>{
-if(!response.ok)throw new Error('Video unavailable')
-return response.arrayBuffer()
-}).then(bytes=>{
-if(abort.signal.aborted)return
-localUrl=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}))
-video.src=localUrl
-}).catch(()=>{if(!abort.signal.aborted)video.src=asset})
 }
 </script></body></html>
