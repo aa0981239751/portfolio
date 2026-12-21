@@ -244,13 +244,13 @@ data[broadcastIndex]=['113 全大運｜賽事轉播',[82,83,85,84],'我參與田
 data[audioIndex]=['廣播硬體教學與 Adobe Audition 音訊剪輯',[],'從廣播線材、麥克風與混音器的基礎操作，到使用 Adobe Audition 剪輯音訊，讓學員認識從收音到後製的流程。']
 data.push(['團隊課程｜認識地下室硬體',[],'帶團隊成員認識地下室攝影棚的器材與訊號線材，並搭配講義示範 PTZ 攝影機的連接與校正。'])
 const teamIndex=data.length-1
-data.push(['一坨3A大作｜遊戲製作',[],'安裝版需要下載，透過部分平台發行也有上架費用，因此我另外製作了可在瀏覽器直接遊玩的輕量版。前期我在 Unreal Engine 自行搭建基礎場景，後期使用 Codex 協助修改遊戲。'])
+data.push(['倒數求生：最後六十秒｜遊戲製作',[],'安裝版需要下載，透過部分平台發行也有上架費用，因此我另外製作了可在瀏覽器直接遊玩的輕量版。前期我在 Unreal Engine 自行搭建基礎場景，後期使用 Codex 協助修改遊戲。'])
 const gameIndex=data.length-1
 const projectOrder=[0,gameIndex,studioIndex,1,broadcastIndex,audioIndex,teamIndex,competitionIndex]
 const projectLabels={
 0:['虛擬棚製作','臺體報你知 攏報給你知'],
 1:['虛擬棚系統整合','這場怎說'],
-[gameIndex]:['遊戲製作','一坨3A大作'],
+[gameIndex]:['遊戲製作','倒數求生：最後六十秒'],
 [studioIndex]:['腳本・出鏡・剪輯','百萬虛擬攝影棚：硬核開箱'],
 [broadcastIndex]:['賽事轉播','113 全大運'],
 [audioIndex]:['音訊教學','廣播硬體與 Adobe Audition 音訊剪輯'],
@@ -267,7 +267,7 @@ const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
 const featured=[
 {index:studioIndex,title:'百萬虛擬攝影棚',label:'YouTube 影片',image:'assets/IMG_9022.jpg',action:'查看作品　↗',video:'assets/studio-hero.mp4'},
 {index:0,title:'臺體報你知',label:'虛擬棚製作',image:'assets/news-banner.png',action:'探索製作過程　↗'},
-{index:gameIndex,title:'一坨3A大作',label:'UE遊戲製作',image:'assets/game-project.png',action:'查看作品　↗',video:'assets/game-loop.mp4',mobileVideo:'assets/game-loop-mobile.mp4'}
+{index:gameIndex,title:'倒數求生：最後六十秒',label:'UE遊戲製作',image:'assets/game-project.png',action:'查看作品　↗',video:'assets/game-loop.mp4',mobileVideo:'assets/game-loop-mobile.mp4'}
 ]
 let activeFeature=0
 const heroFooter=q('.feature footer')
