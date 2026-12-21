@@ -202,7 +202,7 @@ dialog h3{border-top:1px solid #454545;padding-top:24px;margin:32px 0 8px}
 .J .feature .feature-hit,.J .feature>div{z-index:3}
 .J .feature footer{z-index:4}
 .J.J3 section.feature footer img{content:normal;display:block;position:static;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:1;animation:none}
-</style><body class="J J3"><main>
+.gallery.aigc-designs img{aspect-ratio:auto;height:auto}</style><body class="J J3"><main>
 <header><b>張智凱　／　作品集</b><div><a href="#work">作品</a><a href="#about">關於我</a><a href="#contact">聯絡</a></div></header>
 <section class="feature">
 <img class="feature-still" src="assets/hero-studio.jpg" alt="" fetchpriority="high">
@@ -252,7 +252,7 @@ data.push(['團隊課程｜認識地下室硬體',[],'帶團隊成員認識地�
 const teamIndex=data.length-1
 data.push(['倒數求生：最後六十秒｜遊戲製作',[],'安裝版需要下載，透過部分平台發行也有上架費用，因此我另外製作了可在瀏覽器直接遊玩的輕量版。前期我在 Unreal Engine 自行搭建基礎場景，後期使用 Codex 協助修改遊戲。'])
 const gameIndex=data.length-1
-const projectOrder=[0,gameIndex,studioIndex,1,broadcastIndex,audioIndex,teamIndex,competitionIndex]
+const projectOrder=[0,gameIndex,studioIndex,1,competitionIndex,broadcastIndex,audioIndex,teamIndex]
 const projectLabels={
 0:['虛擬棚製作','臺體報你知 攏報給你知'],
 1:['虛擬棚系統整合','這場怎說'],
@@ -381,7 +381,8 @@ d.querySelector('.project-body').insertAdjacentHTML('beforeend',`
 <h3>腳本與分鏡</h3>
 <figure style="margin:0"><a href="assets/aigc-script.png" target="_blank" rel="noopener"><img decoding="async" src="assets/aigc-script.png" width="1694" height="1194" style="height:auto" alt="150 秒分鏡表節錄，列出鏡頭時間、角色動作、運鏡與台詞"></a><figcaption>原始腳本與分鏡表節錄</figcaption></figure>
 <figure style="margin:0"><a href="assets/aigc-storyboard.jpg" target="_blank" rel="noopener"><img decoding="async" src="assets/aigc-storyboard.jpg" width="1122" height="1402" style="height:auto" alt="視覺分鏡第一部分：理解人類、照護與陪伴"></a><figcaption>視覺分鏡｜照護與陪伴</figcaption></figure>
-<h3>競賽主題與生成過程</h3><div class="gallery"><figure><img decoding="async" sizes="(max-width:760px) 90vw, 850px" srcset="assets/mobile/competition.png.jpg 860w, assets/preview/competition.png.jpg 1600w" src="assets/preview/competition.png.jpg" alt="競賽主題：未來生活的智慧夥伴，人形機器人"></figure><figure><img decoding="async" sizes="(max-width:760px) 90vw, 850px" srcset="assets/mobile/moonland.png.jpg 860w, assets/preview/moonland.png.jpg 1600w" src="assets/preview/moonland.png.jpg" alt="Moonland AI 生成後台與虛擬主播畫面"><figcaption>Moonland AI 生成後台</figcaption></figure></div>`)
+<h3>角色設計</h3><div class="gallery aigc-designs"><figure><a href="assets/aigc-azure-turnaround.jpg" target="_blank" rel="noopener"><img decoding="async" src="assets/aigc-azure-turnaround.jpg" alt="AZURE 主播三視圖"></a><figcaption>AZURE 主播三視圖</figcaption></figure><figure><a href="assets/aigc-azure-design.jpg" target="_blank" rel="noopener"><img decoding="async" src="assets/aigc-azure-design.jpg" alt="AZURE 角色設定"></a><figcaption>AZURE 角色設定</figcaption></figure><figure><a href="assets/aigc-azure-newsroom.jpg" target="_blank" rel="noopener"><img decoding="async" src="assets/aigc-azure-newsroom.jpg" alt="AZURE 在 2126 未來快訊主播台"></a><figcaption>AZURE 在 2126 未來快訊主播台</figcaption></figure><figure><a href="assets/aigc-rescue.jpg" target="_blank" rel="noopener"><img decoding="async" src="assets/aigc-rescue.jpg" alt="R-1 救援機器人三視圖"></a><figcaption>R-1 救援機器人三視圖</figcaption></figure><figure><a href="assets/aigc-care.jpg" target="_blank" rel="noopener"><img decoding="async" src="assets/aigc-care.jpg" alt="CARE-2126 照護機器人三視圖"></a><figcaption>CARE-2126 照護機器人三視圖</figcaption></figure></div>
+<h3>生成過程</h3><div class="gallery"><figure><img decoding="async" sizes="(max-width:760px) 90vw, 850px" srcset="assets/mobile/moonland.png.jpg 860w, assets/preview/moonland.png.jpg 1600w" src="assets/preview/moonland.png.jpg" alt="Moonland AI 生成後台與虛擬主播畫面"><figcaption>Moonland AI 生成後台</figcaption></figure></div>`)
 }
 if(id){
 const watch=d.querySelector('.watch')
