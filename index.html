@@ -283,7 +283,7 @@ data.push(['倒數求生：最後六十秒｜遊戲製作',[],'安裝版需要�
 const gameIndex=data.length-1
 data.push(['愛情限時批＿AI輔助動畫',[],'我先將構想製成靜態圖像，再使用 Moonland 生成動態片段，最後自行剪輯。部分鏡頭使用圖片的首尾幀製作 Match Cut，讓畫面銜接。'])
 const loveIndex=data.length-1
-const projectOrder=[loveIndex,0,gameIndex,studioIndex,1,competitionIndex,broadcastIndex,audioIndex,teamIndex]
+const projectOrder=[0,gameIndex,studioIndex,loveIndex,1,competitionIndex,broadcastIndex,audioIndex,teamIndex]
 const projectLabels={
 0:['虛擬棚製作','臺體報你知 攏報給你知'],
 1:['虛擬棚系統整合','這場怎說'],
@@ -380,13 +380,13 @@ projectBody.insertAdjacentHTML('beforeend','<div class="gallery">'+photos.map(([
 }
 if(i===loveIndex){
 projectBody.insertAdjacentHTML('beforeend',`
-<h3>Match Cut 生成片段</h3>
-<video class="studio-video" controls playsinline preload="none" poster="assets/love-match-cut-poster.jpg" src="assets/love-match-cut.mp4" aria-label="使用圖片首尾幀製作的 Match Cut"></video>
-<p><a class="play-game" href="https://youtu.be/NGFXvOUPusM" target="_blank" rel="noopener">觀看原作品影片 ↗</a></p>
-<h3>Moonland 生成片段</h3>
-<video class="studio-video" controls playsinline preload="none" poster="assets/love-temple-motion-poster.jpg" src="assets/love-temple-motion.mp4" aria-label="Moonland 廟宇動態生成片段"></video>
 <h3>剪輯片段</h3>
 <video class="studio-video" controls playsinline preload="none" poster="assets/love-edited-excerpt-poster.jpg" src="assets/love-edited-excerpt.mp4" aria-label="樂成宮 AI 剪輯片段"></video>
+<p><a class="play-game" href="https://youtu.be/NGFXvOUPusM" target="_blank" rel="noopener">觀看原作品影片 ↗</a></p>
+<h3>Moonland 生成片段</h3>
+<video class="studio-video" controls playsinline preload="none" poster="assets/love-match-cut-poster.jpg" src="assets/love-match-cut.mp4" aria-label="Moonland 生成片段"></video>
+<h3>製作Match Cut 片段</h3>
+<video class="studio-video" controls playsinline preload="none" poster="assets/love-temple-motion-poster.jpg" src="assets/love-temple-motion.mp4" aria-label="製作 Match Cut 片段"></video>
 <h3>製作過程</h3><div class="gallery">
 <figure><a href="assets/love-concept.jpg" target="_blank" rel="noopener"><img decoding="async" src="assets/love-concept.jpg" alt="船隻與媽祖的構想圖"></a><figcaption>先製作構想圖</figcaption></figure>
 <figure><a href="assets/love-moonland-backstage.jpg" target="_blank" rel="noopener"><img decoding="async" src="assets/love-moonland-backstage.jpg" alt="Moonland 生成設定與預覽畫面"></a><figcaption>Moonland 生成後台</figcaption></figure>
