@@ -296,7 +296,7 @@ const projectLabels={
 [competitionIndex]:['AIGC 競賽','2026 元宇宙虛擬網紅大賽']
 }
 const projectTitle=i=>'【'+projectLabels[i][0]+'】｜'+projectLabels[i][1]
-const projectCategory={0:1,1:1,[loveIndex]:5,[studioIndex]:5,[broadcastIndex]:2,[audioIndex]:3,[teamIndex]:3,[competitionIndex]:4,[gameIndex]:6}
+const projectCategory={0:1,1:1,[gameIndex]:1,[loveIndex]:2,[studioIndex]:2,[broadcastIndex]:2,[competitionIndex]:2,[audioIndex]:3,[teamIndex]:3}
 const cover=i=>i===loveIndex?'assets/love-cover.jpg':i===gameIndex?'assets/game-project.png':i===audioIndex?'assets/IMG_3263.jpg':i===teamIndex?'assets/team-studio.png':i===studioIndex?'assets/IMG_9022.jpg':i===competitionIndex?'assets/award.png':src(data[i][1][0])
 const heroPlayer=q('.feature video')
 const heroStills=[...document.querySelectorAll('.feature-still')]
@@ -342,7 +342,7 @@ q('dialog').addEventListener('close',updateHeroPlayback)
 motionPreference.addEventListener('change',updateHeroPlayback)
 selectFeature(0)
 function filter(k){
-q('#filters').innerHTML=['全部','虛擬製作','賽事轉播','教學分享','比賽經歷','影音作品','遊戲製作'].map((t,i)=>'<button aria-pressed="'+(i===k)+'" onclick="filter('+i+')">'+t+'</button>').join('')
+q('#filters').innerHTML=['全部','虛擬與遊戲製作','影音與轉播','教學分享'].map((t,i)=>'<button aria-pressed="'+(i===k)+'" onclick="filter('+i+')">'+t+'</button>').join('')
 q('article').innerHTML=projectOrder.map((i,position)=>k&&projectCategory[i]!==k?'':'<button onclick="show('+i+')"><img decoding="async" alt="" src="'+(i===loveIndex?cover(i):photo(cover(i),'thumb'))+'"><summary><span><em>0'+(position+1)+'</em>　'+esc(projectTitle(i))+'</span>↗</summary></button>').join('')
 }
 filter(0)
