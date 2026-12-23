@@ -1,8 +1,26 @@
 <!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>張智凱｜虛擬製作與運動轉播</title>
 <script>
-if (!location.hash && 'scrollRestoration' in history) history.scrollRestoration = 'manual'
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+
+let userNavigated = false
+function cancelHomepageReset() {
+  userNavigated = true
+}
+for (const event of ['touchstart', 'pointerdown', 'wheel', 'keydown']) {
+  window.addEventListener(event, cancelHomepageReset, { passive: true })
+}
 window.addEventListener('pageshow', () => {
-  if (!location.hash) window.scrollTo({top: 0, left: 0, behavior: 'instant'})
+  userNavigated = false
+  if (location.hash) return
+
+  function resetHomepage() {
+    if (!userNavigated && !location.hash) {
+      window.scrollTo({top: 0, left: 0, behavior: 'instant'})
+    }
+  }
+  resetHomepage()
+  requestAnimationFrame(resetHomepage)
+  for (const delay of [100, 350, 800]) window.setTimeout(resetHomepage, delay)
 })
 </script>
 <style>
@@ -227,6 +245,17 @@ const q=s=>document.querySelector(s),data=[
 ['廣播硬體教學',[50],'社團課程｜廣播硬體與設備操作。'],
 ['Adobe Audition 音訊剪輯',[56],'社團課程｜分享音訊剪輯技術。']]
 
+for (const link of document.querySelectorAll('header a[href^="#"]')) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+    const destination = document.getElementById(link.hash.slice(1))
+    if (!destination) return
+    event.preventDefault()
+    cancelHomepageReset()
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+    destination.scrollIntoView()
+  })
+}
 const src=n=>'assets/'+n+'.jpg'
 const photo=(url,size='preview')=>'assets/'+size+'/'+url.split('/').pop().split('?')[0]+'.jpg'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
