@@ -281,11 +281,14 @@ data.push(['團隊課程｜認識地下室硬體',[],'帶團隊成員認識地�
 const teamIndex=data.length-1
 data.push(['倒數求生：最後六十秒｜遊戲製作',[],'安裝版需要下載，透過部分平台發行也有上架費用，因此我另外製作了可在瀏覽器直接遊玩的輕量版。前期我在 Unreal Engine 自行搭建基礎場景，後期使用 Codex 協助修改遊戲。'])
 const gameIndex=data.length-1
-const projectOrder=[0,gameIndex,studioIndex,1,competitionIndex,broadcastIndex,audioIndex,teamIndex]
+data.push(['愛情限時批＿AI輔助動畫',[],'我先將構想製成靜態圖像，再使用 Moonland 生成動態片段，最後自行剪輯。部分鏡頭使用圖片的首尾幀製作 Match Cut，讓畫面銜接。'])
+const loveIndex=data.length-1
+const projectOrder=[loveIndex,0,gameIndex,studioIndex,1,competitionIndex,broadcastIndex,audioIndex,teamIndex]
 const projectLabels={
 0:['虛擬棚製作','臺體報你知 攏報給你知'],
 1:['虛擬棚系統整合','這場怎說'],
 [gameIndex]:['遊戲製作','倒數求生：最後六十秒'],
+[loveIndex]:['AI影像','愛情限時批＿AI輔助動畫'],
 [studioIndex]:['腳本・出鏡・剪輯','百萬虛擬攝影棚：硬核開箱'],
 [broadcastIndex]:['賽事轉播','113 全大運'],
 [audioIndex]:['音訊教學','廣播硬體與 Adobe Audition 音訊剪輯'],
@@ -293,8 +296,8 @@ const projectLabels={
 [competitionIndex]:['AIGC 競賽','2026 元宇宙虛擬網紅大賽']
 }
 const projectTitle=i=>'【'+projectLabels[i][0]+'】｜'+projectLabels[i][1]
-const projectCategory={0:1,1:1,[studioIndex]:5,[broadcastIndex]:2,[audioIndex]:3,[teamIndex]:3,[competitionIndex]:4,[gameIndex]:6}
-const cover=i=>i===gameIndex?'assets/game-project.png':i===audioIndex?'assets/IMG_3263.jpg':i===teamIndex?'assets/team-studio.png':i===studioIndex?'assets/IMG_9022.jpg':i===competitionIndex?'assets/award.png':src(data[i][1][0])
+const projectCategory={0:1,1:1,[loveIndex]:5,[studioIndex]:5,[broadcastIndex]:2,[audioIndex]:3,[teamIndex]:3,[competitionIndex]:4,[gameIndex]:6}
+const cover=i=>i===loveIndex?'assets/love-cover.jpg':i===gameIndex?'assets/game-project.png':i===audioIndex?'assets/IMG_3263.jpg':i===teamIndex?'assets/team-studio.png':i===studioIndex?'assets/IMG_9022.jpg':i===competitionIndex?'assets/award.png':src(data[i][1][0])
 const heroPlayer=q('.feature video')
 const heroStills=[...document.querySelectorAll('.feature-still')]
 const heroMobile=matchMedia('(max-width:760px)')
@@ -340,7 +343,7 @@ motionPreference.addEventListener('change',updateHeroPlayback)
 selectFeature(0)
 function filter(k){
 q('#filters').innerHTML=['全部','虛擬製作','賽事轉播','教學分享','比賽經歷','影音作品','遊戲製作'].map((t,i)=>'<button aria-pressed="'+(i===k)+'" onclick="filter('+i+')">'+t+'</button>').join('')
-q('article').innerHTML=projectOrder.map((i,position)=>k&&projectCategory[i]!==k?'':'<button onclick="show('+i+')"><img decoding="async" alt="" src="'+photo(cover(i),'thumb')+'"><summary><span><em>0'+(position+1)+'</em>　'+esc(projectTitle(i))+'</span>↗</summary></button>').join('')
+q('article').innerHTML=projectOrder.map((i,position)=>k&&projectCategory[i]!==k?'':'<button onclick="show('+i+')"><img decoding="async" alt="" src="'+(i===loveIndex?cover(i):photo(cover(i),'thumb'))+'"><summary><span><em>0'+(position+1)+'</em>　'+esc(projectTitle(i))+'</span>↗</summary></button>').join('')
 }
 filter(0)
 const detailPhoto=url=>photo(url,matchMedia('(max-width:760px)').matches?'mobile':'preview')
@@ -374,6 +377,20 @@ return '<figure><a target="_blank" rel="noopener" href="'+url+'"><img decoding="
 const projectBody=d.querySelector('.project-body')
 function addGallery(photos){
 projectBody.insertAdjacentHTML('beforeend','<div class="gallery">'+photos.map(([file,label])=>'<figure><img decoding="async" src="'+detailPhoto(file)+'" alt="'+label+'"><figcaption>'+label+'</figcaption></figure>').join('')+'</div>')
+}
+if(i===loveIndex){
+projectBody.insertAdjacentHTML('beforeend',`
+<h3>Match Cut 生成片段</h3>
+<video class="studio-video" controls playsinline preload="none" poster="assets/love-match-cut-poster.jpg" src="assets/love-match-cut.mp4" aria-label="使用圖片首尾幀製作的 Match Cut"></video>
+<p><a class="play-game" href="https://youtu.be/NGFXvOUPusM" target="_blank" rel="noopener">觀看原作品影片 ↗</a></p>
+<h3>Moonland 生成片段</h3>
+<video class="studio-video" controls playsinline preload="none" poster="assets/love-temple-motion-poster.jpg" src="assets/love-temple-motion.mp4" aria-label="Moonland 廟宇動態生成片段"></video>
+<h3>剪輯片段</h3>
+<video class="studio-video" controls playsinline preload="none" poster="assets/love-edited-excerpt-poster.jpg" src="assets/love-edited-excerpt.mp4" aria-label="樂成宮 AI 剪輯片段"></video>
+<h3>製作過程</h3><div class="gallery">
+<figure><a href="assets/love-concept.jpg" target="_blank" rel="noopener"><img decoding="async" src="assets/love-concept.jpg" alt="船隻與媽祖的構想圖"></a><figcaption>先製作構想圖</figcaption></figure>
+<figure><a href="assets/love-moonland-backstage.jpg" target="_blank" rel="noopener"><img decoding="async" src="assets/love-moonland-backstage.jpg" alt="Moonland 生成設定與預覽畫面"></a><figcaption>Moonland 生成後台</figcaption></figure>
+</div>`)
 }
 if(i===broadcastIndex){
 projectBody.querySelectorAll('img').forEach(img=>img.remove())
