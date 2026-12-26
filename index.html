@@ -269,10 +269,10 @@ if(window.updates){
 updates.names.forEach((name,i)=>{if(name)data[i][0]=name})
 }
 data[0][1]=[32]
-data[0][2]='我負責串接虛擬棚的攝影、追蹤與音訊設備，並在現場排查軟硬體訊號問題。'
+data[0][2]='此為本系第一個虛擬攝影棚節目，首次成功使用虛擬攝影棚技術，與臺體校園製播中心聯合製作，由我與團隊負責技術支援，製播團隊負責內容與節目產出'
 data[1][2]='我用 Blender 建立虛擬棚場景，並在棚內新增吊臂。為了讓導播能直接操作虛擬棚功能，我透過 Companion 將 TriCaster 的按鍵設定成類似 Stream Deck 的快捷控制。'
 data.unshift(data.splice(1,1)[0])
-data[0][2]='我用 Blender 建立虛擬棚場景，在綠幕棚架設攝影吊臂，並研究用 Bitfocus Companion 串接 TriCaster，讓導播能從控制台切換虛擬棚畫面，我也把製作過程拍成一支 Reels，點『製作花絮Reels即可查看』。'
+data[0][2]='我用 Blender 建立虛擬棚場景，在綠幕棚架設攝影吊臂，並研究用 Bitfocus Companion 串接 TriCaster，讓導播能從控制台切換虛擬棚畫面，我也把製作過程拍成一支 Reels，點『製作花絮Reels』即可查看。'
 q('dialog').addEventListener('close',()=>{document.querySelectorAll('dialog video').forEach(v=>v.pause());q('dialog iframe')?.remove()})
 data.push(['2026元宇宙虛擬網紅大賽',[], 'AIGC 組銅獎｜國立臺灣體育運動大學・好極了隊','wdcgv0LZIhQ'])
 const competitionIndex=data.length-1
@@ -466,6 +466,7 @@ if(i===0)players.push(['製作花絮 Reels','assets/reel.mp4'])
 function select(n){
 watch.querySelector('video')?.pause()
 watch.querySelector('video,iframe')?.remove()
+watch.querySelector('.reel-link')?.remove()
 const local=players[n][1].endsWith('.mp4')
 const frame=document.createElement(local?'video':'iframe')
 if(local){
@@ -482,6 +483,16 @@ frame.loading='lazy'
 }
 frame.src=players[n][1]
 
+if(i===0&&local){
+  const link=document.createElement('a')
+  link.className='reel-link'
+  link.style.display='block'
+  link.href='https://www.instagram.com/share/ELba6DOzS?utm_source=ig_web_button_share_sheet'
+  link.target='_blank'
+  link.rel='noopener'
+  link.innerHTML='<span>在 Instagram 查看原始影片 ↗</span>'
+  watch.append(link)
+}
 watch.append(frame)
 watch.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===n))
 }
